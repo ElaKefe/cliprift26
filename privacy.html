@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Privacy Policy for ClipRift26 — Local video clipping and publishing studio.">
+  <title>Privacy Policy | ClipRift26</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #f5f7ff;
+      line-height: 1.7;
+    }
+    header {
+      padding: 24px 8%;
+      border-bottom: 1px solid #252d43;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header a { color: #cbd5e1; text-decoration: none; margin-left: 18px; }
+    header a:hover { color: #ffffff; }
+    .logo { font-size: 23px; font-weight: bold; color: white; text-decoration: none; margin-left: 0; }
+    main { max-width: 950px; margin: auto; padding: 60px 24px 80px; }
+    h1 { font-size: clamp(32px, 6vw, 48px); margin: 0 0 10px; }
+    h1 span { color: #818cf8; }
+    h2 { font-size: 22px; margin-top: 0; color: #f5f7ff; }
+    .card {
+      background: #141c30;
+      border: 1px solid #28334d;
+      border-radius: 14px;
+      padding: 25px;
+      margin-top: 22px;
+    }
+    .muted { color: #aab4ca; }
+    ul { padding-left: 20px; color: #cbd5e1; }
+    li { margin-bottom: 8px; }
+    a { color: #a5b4fc; }
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #252d43;
+      color: #aab4ca;
+    }
+    footer a { color: #a5b4fc; margin: 0 10px; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="index.html">ClipRift26</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="terms.html">Terms</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Privacy <span>Policy</span></h1>
+    <p class="muted">Last updated: December 14, 2026</p>
+
+    <div class="card">
+      <h2>1. Local-First Operation</h2>
+      <p class="muted">
+        ClipRift26 is a locally operated video clipping and publishing software tool running on the user's Windows computer.
+        ClipRift26 does not operate a central cloud backend, does not sell user data, and does not transmit your media,
+        transcripts, or credentials to ClipRift26-owned servers.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>2. Data Stored Locally (SQLite &amp; Output Folders)</h2>
+      <p class="muted">
+        When you process and prepare clips for publishing, ClipRift26 stores operational data locally inside your project's
+        <code>output/</code> directory, including:
+      </p>
+      <ul>
+        <li><strong>SQLite database (<code>output/publisher/publisher.db</code>):</strong> local file paths to rendered MP4 clips and thumbnails, source titles, clip durations, quality-control status, user-entered rights confirmations and notes, platform-specific titles/descriptions/hashtags, privacy selections, approval statuses, scheduled timestamps (converted from <code>Europe/Athens</code> or selected timezone to UTC), retry counts, remote post IDs/URLs returned by platform APIs, and publishing event logs.</li>
+        <li><strong>Generated media &amp; bundles:</strong> vertical/landscape JPEG thumbnails, thumbnail design specification JSON files, and manual publishing bundles under <code>output/publisher/</code>.</li>
+        <li><strong>Application logs:</strong> operational logs written locally to <code>output/logs/studio.log</code> and the database <code>publish_logs</code> table.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. YouTube &amp; TikTok OAuth Connections</h2>
+      <p class="muted">
+        Connecting a YouTube or TikTok account is optional; manual publishing bundles can be exported without connecting any account.
+        If you choose to connect an account, ClipRift26 uses official OAuth 2.0 flows with PKCE (<code>S256</code>) and per-request
+        <code>state</code> validation:
+      </p>
+      <ul>
+        <li><strong>Account passwords:</strong> ClipRift26 never asks for, collects, or stores your Google or TikTok account passwords.</li>
+        <li><strong>YouTube permissions:</strong> Requests the <code>https://www.googleapis.com/auth/youtube.upload</code> scope to upload videos and optional thumbnails you explicitly approve.</li>
+        <li><strong>TikTok permissions:</strong> Requests <code>user.info.basic</code> and <code>video.upload</code> (for Inbox drafts), or <code>video.publish</code> when Direct Post is configured.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>4. OAuth Token Storage &amp; Windows DPAPI Encryption</h2>
+      <p class="muted">
+        OAuth client credentials (<code>client_id</code>, <code>client_secret</code>, <code>redirect_uri</code>) and OAuth tokens
+        (<code>access_token</code>, <code>refresh_token</code>, and TikTok <code>open_id</code>) are encrypted at rest in the local
+        SQLite database using the <strong>Windows Data Protection API (DPAPI)</strong> (<code>CryptProtectData</code>), which binds
+        decryption to the current Windows user account on that machine. Plaintext tokens and client secrets are not returned by
+        dashboard status endpoints.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>5. Video Uploads &amp; Third-Party APIs</h2>
+      <p class="muted">
+        Clips are never automatically approved or uploaded without explicit rights confirmation and per-platform user approval.
+        When you publish or schedule an approved clip with a connected account, your computer transmits the selected MP4 video,
+        thumbnail (where supported), title, description/caption, tags, privacy setting, and optional schedule directly to the
+        official YouTube Data API v3 or TikTok Content Posting API v2. Data sent to YouTube or TikTok is governed by Google's
+        and TikTok's respective privacy policies and terms.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>6. Logging, Retention &amp; Account Disconnection</h2>
+      <ul>
+        <li><strong>Retention:</strong> Because all ClipRift26 data is stored locally on your device, records and files remain in your local <code>output/</code> directory until you delete them.</li>
+        <li><strong>Disconnecting accounts:</strong> Using the Disconnect option in the ClipRift26 publisher dashboard deletes the encrypted OAuth token record from the local <code>oauth_accounts</code> table and sends a best-effort token revocation request to Google or TikTok.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>7. Contact</h2>
+      <p class="muted">
+        For privacy questions or data inquiries regarding ClipRift26, contact:
+        <a href="mailto:Casinohits2000@gmail.com">Casinohits2000@gmail.com</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© 2026 ClipRift26</span> ·
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="terms.html">Terms of Service</a>
+    <a href="mailto:Casinohits2000@gmail.com">Contact</a>
+  </footer>
+</body>
+</html>
